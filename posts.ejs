@@ -1,8 +1,9 @@
+<div class="kicker"><span>writing</span><span><%= items.length %> posts</span></div>
 <ul class="post-list list">
 <% for (const item of items) { %>
   <li <%= metadataAttrs(item) %>>
-    <time class="post-date listing-date"><%= item.date %></time>
     <a href="<%- item.path %>"><span class="post-title listing-title"><%= item.title %></span></a>
+    <time class="post-date listing-date"><%= item.date %></time>
   </li>
 <% } %>
 </ul>

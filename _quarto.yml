@@ -18,6 +18,8 @@ website:
         href: https://github.com/kikkupico
       - text: LinkedIn
         href: https://www.linkedin.com/in/ramakrishnan-veeraragavan-725797205/
+      - text: Theme
+        href: "#theme"
 format:
   html:
     theme:
@@ -30,6 +32,19 @@ format:
           <link rel="icon" href="/favicon/favicon.ico" sizes="any">
           <link rel="icon" href="/favicon/favicon-32x32.png" type="image/png">
           <link rel="icon" href="/favicon/favicon-16x16.png" type="image/png">
+          <script>try{var t=localStorage.getItem("kp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    include-after-body:
+      - text: |
+          <script>
+          document.querySelectorAll('a[href$="#theme"]').forEach(function (a) {
+            a.addEventListener("click", function (e) {
+              e.preventDefault();
+              var r = document.documentElement, c = r.getAttribute("data-theme");
+              var t = c === "dark" ? "light" : c === "light" ? "dark" : (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark");
+              r.setAttribute("data-theme", t); try { localStorage.setItem("kp-theme", t); } catch (e) {}
+            });
+          });
+          </script>
 
 
 

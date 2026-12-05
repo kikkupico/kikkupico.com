@@ -6,6 +6,9 @@ format:
     sidebar: false
     navbar: false
     css: resume.css
+    include-in-header:
+      - text: |
+          <script>document.documentElement.setAttribute("data-theme", "light")</script>
   pdf:
     documentclass: article
     papersize: a4
